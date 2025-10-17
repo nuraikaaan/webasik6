@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title> To-Do List</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #ffeef7 ;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+    button {
+      padding: 8px;
+      width: 100%;
+    }
+    .task {
+      background: #f5d0ea;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+    .done {
+      text-decoration: line-through;
+      color: rgb(219, 188, 207);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>To-Do List</h2>
+    <input id="title" type="text" placeholder="Task title">
+    <textarea id="desc" placeholder="Task description"></textarea>
+    <button onclick="addTask()">Add Task</button>
+    <div id="list"></div>
+  </div>
+
+  <script>
+    let tasks = [];
+
+    function addTask() {
+      let title = document.getElementById("title").value;
+      let desc = document.getElementById("desc").value;
+      if (title === "") return;
+
+      tasks.push({ title: title, desc: desc, done: false });
+      document.getElementById("title").value = "";
+      document.getElementById("desc").value = "";
+      showTasks();
+    }
+
+    function showTasks() {
+      let list = document.getElementById("list");
+      list.innerHTML = "";
+
+      tasks.forEach((task, i) => {
+        let div = document.createElement("div");
+        div.className = "task";
+
+        let title = document.createElement("div");
+        title.textContent = task.title;
+        title.className = task.done ? "done" : "";
+        title.onclick = () => toggleDone(i);
+
+        let desc = document.createElement("div");
+        desc.textContent = task.desc;
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.onclick = () => deleteTask(i);
+
+        div.appendChild(title);
+        div.appendChild(desc);
+        div.appendChild(del);
+        list.appendChild(div);
+      });
+    }
+
+    function toggleDone(i) {
+      tasks[i].done = !tasks[i].done;
+      showTasks();
+    }
+
+    function deleteTask(i) {
+      tasks.splice(i, 1);
+      showTasks();
+    }
+  </script>
+</body>
+</html>
+

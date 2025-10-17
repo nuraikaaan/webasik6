@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Part 3</title>
+  <style>
+    body {
+      background-color: #ffeef7 !important;
+      padding: 20px;
+    }
+    h2 {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+                                                               <!-- Task 5 -->
+    <h2> Task 5: Mouse Events  </h2>
+    <div id="colorBox" 
+       style="width:200px; height:200px; background-color:#ffeef7; text-align:center; line-height: 200px;">
+    Hover over me!
+    </div>
+
+  <script>
+    const box = document.getElementById("colorBox");
+
+    box.addEventListener("mouseover", function() {
+      box.style.backgroundColor = "white";
+    });
+
+    box.addEventListener("mouseout", function() {
+      box.style.backgroundColor = "#ffeef7";
+    });
+  </script>
+
+                                                                   <!-- Task 6 -->
+  <h2>Task 6: Keyboard Events </h2>
+  <input type="text" id="textInput" placeholder="Start typing..." />
+  <p>Current value: <span id="displayText"></span></p>
+
+  <script>
+    const input = document.getElementById("textInput");
+    const display = document.getElementById("displayText");
+
+    input.addEventListener("keyup", function() {
+      display.textContent = input.value;
+    });
+  </script>
+
+                                                                   <!-- Task 7 -->
+  <h2>Task 7: Calculator </h2>
+
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+  <br><br>
+
+  <button onclick="calculate('+')">Add</button>
+  <button onclick="calculate('-')">Subtract</button>
+  <button onclick="calculate('*')">Multiply</button>
+  <button onclick="calculate('/')">Divide</button>
+
+  <p>Result: <span id="result"></span></p>
+
+  <script>
+    function calculate(operator) {
+      const num1 = parseFloat(document.getElementById("num1").value);
+      const num2 = parseFloat(document.getElementById("num2").value);
+      const resultElement = document.getElementById("result");
+      let result;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        resultElement.textContent = "Please enter valid numbers.";
+        return;
+      }
+
+      switch (operator) {
+        case '+':
+          result = num1 + num2;
+          break;
+        case '-':
+          result = num1 - num2;
+          break;
+        case '*':
+          result = num1 * num2;
+          break;
+        case '/':
+          result = num2 !== 0 ? num1 / num2 : "Cannot divide by zero";
+          break;
+        default:
+          result = "Invalid operation";
+      }
+
+      resultElement.textContent = result;
+    }
+  </script>
+</body>
+</html>

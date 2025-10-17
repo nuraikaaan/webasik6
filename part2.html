@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Part 2</title>
+  <style>
+    body {
+      background-color: #ffeef7 !important;
+      padding: 20px;
+    }
+    h2 {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+    <h2> task 2: Changing Content</h2>
+    <p id="message">This is the original text.</p>
+    <button onclick="changeText()">Click Me!</button>
+    
+    <script>
+    function changeText() {
+      document.getElementById("message").innerHTML = "The text has been changed!";
+    }
+    </script>
+
+    <h2> Task 3: Changing Styles</h2>
+    <div id="box" style="background-color: #ffeef7; padding: 20px;">
+    This is a sample text inside the box.
+ </div>
+ <br>
+  <button onclick="changeColor()">Change Background Color</button>
+  <button onclick="changeFont()">Change Font Size</button>
+
+  <script>
+    function changeColor() {
+      document.getElementById("box").style.backgroundColor = "white";
+    }
+
+    function changeFont() {
+      document.getElementById("box").style.fontSize = "30px";
+    }
+  </script>
+
+  <h2> Task 4: Creating & Removing Elements</h2>
+  <ul id="itemList">
+    <li>Item 1</li>
+  </ul>
+
+  <button onclick="addItem()">Add Item</button>
+  <button onclick="removeItem()">Remove Item</button>
+
+  <script>
+    function addItem() {
+      const list = document.getElementById("itemList");
+      const newItem = document.createElement("li");
+      newItem.textContent = "ItemList...";
+      list.appendChild(newItem);
+    }
+
+    function removeItem() {
+      const list = document.getElementById("itemList");
+      if (list.lastElementChild) {
+        list.removeChild(list.lastElementChild);
+      }
+    }
+  </script>
+</body>
+</html>
